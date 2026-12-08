@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e99673">
-<title>РИАЛ КОВРЫ</title><link rel="stylesheet" href="shop.css?v=2"></head>
+<title>РИАЛ КОВРЫ</title><link rel="stylesheet" href="shop.css?v=3"></head>
 <body>
 <div class="Header"><header>
   <div><a href="index.html" style="text-decoration:none;color:#fff;margin:0"><h1>РИАЛ КОВРЫ</h1></a><p>Магазин</p></div>
@@ -23,8 +23,15 @@
     <button class="lrBtn" id="next" aria-label="Следующее фото">→</button>
     <p class="gallery-count" id="galleryCount" aria-live="polite"></p>
   </div></div>
-  <div class="texts"><h1 id="mTitle"></h1><div class="tag">Характеристики</div>
-    <div class="despretion" id="mSpecs"></div><p class="Cost" id="mPrice"></p>
+  <div class="texts">
+    <h1 id="mTitle"></h1>
+    <p class="Cost" id="mPrice"></p>
+    <div class="size-picker">
+      <p id="mSizeLabel">Размер</p>
+      <div id="mSizes" class="size-options" role="group" aria-labelledby="mSizeLabel"></div>
+    </div>
+    <div class="tag">Характеристики</div>
+    <div class="despretion" id="mSpecs"></div>
     <button class="Buy" id="mBuy">Добавить в корзину</button></div>
 </div></div>
 
@@ -65,7 +72,7 @@
 </div></div>
 <div class="alert hidden" id="alertBox"></div>
 
-<script src="common.js"></script>
+<script src="common.js?v=3"></script>
 <script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -104,7 +111,8 @@ function visible(){
 function render(){
   const list=visible();
   $('cardsContainer').innerHTML=list.map(p=>`<div class="card" data-id="${p.id}">
-    <img src="${p.image}" loading="lazy" alt=""><h2 class="title">${esc(p.title)}</h2><p class="price">${fmt(p.price)}₽</p>
+    <img src="${p.image}" loading="lazy" alt=""><h2 class="title">${esc(p.title)}</h2>
+    ${p.groupId?`<p class="card-size">${esc(sizeLabel(p))}</p>`:''}<p class="price">${fmt(p.price)}₽</p>
     <button class="btn" data-add="${p.id}">В корзину</button></div>`).join('');
   $('empty').hidden=list.length>0;
 }
@@ -116,12 +124,31 @@ $('cardsContainer').onclick=e=>{
 /* ---------- модальное окно ---------- */
 const imgs=()=>[cur.image,...(cur.images||[])];
 function openModal(id){
-  cur=products.find(p=>p.id===id);idx=0;
+  const product=products.find(p=>p.id===id);
+  if(!product)return;
+  showVariant(product);
+  productModal.classList.add('open');document.body.style.overflow='hidden';
+}
+function showVariant(product){
+  cur=product;idx=0;
   $('mTitle').textContent=cur.title;
   $('mSpecs').innerHTML=specs(cur).map(([l,v])=>`<div><span>${l}</span><b>${esc(v)}</b></div>`).join('');
-  $('mPrice').textContent=`Цена: ${fmt(cur.price)}₽`;showImg();
-  $('mBuy').onclick=()=>addToCart(cur.id);productModal.classList.add('open');document.body.style.overflow='hidden';
+  $('mPrice').textContent=`Цена: ${fmt(cur.price)} ₽`;
+  const variants=products.filter(p=>groupKey(p)===groupKey(cur));
+  $('mSizes').innerHTML=variants.length===1
+    ?`<span class="size-option">${esc(sizeLabel(cur))}</span>`
+    :variants.map(p=>`<button type="button" class="size-option" data-variant="${esc(p.id)}" aria-pressed="${p.id===cur.id}">${esc(sizeLabel(p))}</button>`).join('');
+  showImg();
 }
+$('mSizes').onclick=e=>{
+  const button=e.target.closest('[data-variant]');
+  if(!button||button.dataset.variant===cur.id)return;
+  const variant=products.find(p=>p.id===button.dataset.variant&&groupKey(p)===groupKey(cur));
+  if(!variant)return;
+  showVariant(variant);
+  $('mSizes').querySelector('[aria-pressed="true"]')?.focus();
+};
+$('mBuy').onclick=()=>addToCart(cur.id);
 function closeModal(){productModal.classList.remove('open');document.body.style.overflow=''}
 function showImg(){
   const photos=imgs(),multiple=photos.length>1;
@@ -147,7 +174,7 @@ function renderCart(){
   cart=cart.filter(x=>products.some(p=>p.id===x.id));   // удалённые админом товары пропадают
   let total=0,n=0;
   $('cartList').innerHTML=cart.length?cart.map(x=>{const p=products.find(p=>p.id===x.id);total+=p.price*x.count;n+=x.count;
-    return `<div class="row"><img src="${p.image}" loading="lazy" alt=""><div class="n">${esc(p.title)}<br><small>${fmt(p.price)}₽</small></div>
+    return `<div class="row"><img src="${p.image}" loading="lazy" alt=""><div class="n">${esc(p.title)}<br><small>${esc(sizeLabel(p))} · ${fmt(p.price)} ₽</small></div>
     <div class="qty"><button data-d="-1" data-id="${x.id}">−</button> ${x.count} <button data-d="1" data-id="${x.id}">+</button></div></div>`}).join(''):'<p>Корзина пуста</p>';
   $('cartTotal').textContent=`Итого: ${fmt(total)}₽`;$('cartCount').textContent=n;
 }
@@ -165,7 +192,7 @@ function toast(t){const a=$('alertBox');a.textContent=t;a.classList.remove('hidd
 
 /* ---------- оформление заказа ---------- */
 function orderText(){let total=0;const lines=cart.map((x,i)=>{const p=products.find(p=>p.id===x.id);if(!p)return'';total+=p.price*x.count;
-  return `${i+1}. ${p.title} (${sizeOf(p)}) — ${x.count} × ${fmt(p.price)} ₽ = ${fmt(p.price*x.count)} ₽`}).filter(Boolean);return{text:lines.join('\n'),total}}
+  return `${i+1}. ${p.title} (${sizeLabel(p)}) — ${x.count} × ${fmt(p.price)} ₽ = ${fmt(p.price*x.count)} ₽`}).filter(Boolean);return{text:lines.join('\n'),total}}
 const showForm=f=>{
   $('orderForm').style.display=f?'flex':'none';
   $('orderDone').style.display=f?'none':'flex';

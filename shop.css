@@ -22,6 +22,7 @@ header h1{font-size:24px}header p{font-size:16px}
 .card:hover{transform:translateY(-5px);box-shadow:0 8px 18px rgba(0,0,0,.15)}
 .card img{width:132px;height:152px;object-fit:cover;background:#ddd;border-radius:8px;margin-bottom:15px}
 .title{font-size:18px;font-weight:700;margin-bottom:10px}
+.card-size{margin-bottom:8px;font-size:14px}
 .price{color:#555;font-weight:700;margin-bottom:15px}
 .empty{text-align:center;margin:40px auto;font-size:1.2rem;color:#555}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;overflow:auto}
@@ -36,6 +37,13 @@ header h1{font-size:24px}header p{font-size:16px}
 .gallery-count{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);border-radius:12px;padding:4px 10px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
 .texts{flex:1;padding:24px 30px;display:flex;flex-direction:column;gap:14px}
 .texts h1{font-size:34px;padding-right:50px}
+.size-picker{display:grid;gap:8px;font-size:15px;font-weight:700}
+.size-options{display:flex;flex-wrap:wrap;gap:8px}
+.size-option{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #d6aaa0;border-radius:8px;background:#fff;color:#4a4a4a;font:600 15px Inter,Arial,sans-serif}
+button.size-option{cursor:pointer}
+button.size-option:hover{border-color:#a14d37}
+.size-option[aria-pressed="true"]{border-color:#a14d37;background:#fdf0eb;color:#802d18}
+.size-option:focus-visible{outline:2px solid #a14d37;outline-offset:2px}
 .tag{background:#e99673;color:#fff;padding:10px;border-radius:10px;text-align:center}
 .despretion{background:#dadada;padding:15px 20px;border-radius:10px;font-size:16px;display:flex;flex-direction:column;gap:6px}
 .despretion div{display:flex;justify-content:space-between;gap:12px}
