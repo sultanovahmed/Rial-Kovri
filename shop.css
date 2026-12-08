@@ -27,9 +27,13 @@ header h1{font-size:24px}header p{font-size:16px}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;overflow:auto}
 .overlay.open{display:block}
 .modal{position:relative;margin:4vh auto;background:#fff;border-radius:20px;box-shadow:0 10px 20px rgba(0,0,0,.3);width:min(1100px,94%);display:flex;overflow:hidden}
-.grayBack{background:#dadada;border-radius:20px;width:44%;display:flex;justify-content:center;align-items:center;gap:14px;padding:20px;min-height:520px}
-.grayBack img{width:100%;max-width:340px;aspect-ratio:2/3;object-fit:cover;border-radius:7px}
-.lrBtn{border-radius:50%;border:0;color:#fff;background:#E9967A;height:44px;width:44px;font-size:22px;cursor:pointer;flex:none}
+.grayBack{background:#dadada;border-radius:20px;width:44%;display:flex;justify-content:center;align-items:center;padding:20px;min-height:520px}
+.gallery{position:relative;width:100%;max-width:560px}
+.gallery img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:7px}
+.lrBtn{position:absolute;top:50%;transform:translateY(-50%);border-radius:50%;border:0;color:#fff;background:rgba(0,0,0,.72);height:44px;width:44px;font-size:22px;cursor:pointer}
+.gallery #prev{left:10px}
+.gallery #next{right:10px}
+.gallery-count{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);border-radius:12px;padding:4px 10px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
 .texts{flex:1;padding:24px 30px;display:flex;flex-direction:column;gap:14px}
 .texts h1{font-size:34px;padding-right:50px}
 .tag{background:#e99673;color:#fff;padding:10px;border-radius:10px;text-align:center}
@@ -48,6 +52,11 @@ header h1{font-size:24px}header p{font-size:16px}
 .alert{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#fc8d6b;color:#fff;padding:12px 24px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:9999;transition:.5s;pointer-events:none}
 .alert.hidden{opacity:0;transform:translate(-50%,-20px)}
 .box{background:#fff;border-radius:16px;padding:24px;width:min(380px,92%);margin:12vh auto;display:flex;flex-direction:column;gap:10px;position:relative}
+#orderModal{z-index:1001}
+.order-summary{display:grid;gap:6px;padding:10px 12px;border-radius:8px;background:#fdf0eb;font-size:14px;line-height:1.45}
+#orderItems{white-space:pre-line;overflow-wrap:anywhere}
+#orderSum{font-weight:700}
+.order-note{font-size:13px;line-height:1.4}
 .wrap{width:min(1000px,94%);margin:20px auto;display:flex;flex-direction:column;gap:20px}
 .panel{background:linear-gradient(145deg,#ffdece,#ffe7de);border-radius:12px;padding:20px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
@@ -62,7 +71,7 @@ td img{width:40px;height:50px;object-fit:cover;border-radius:4px}
 @media(max-width:760px){.modal{flex-direction:column}.grayBack{width:100%;min-height:0;padding:20px 8px}.texts h1{font-size:26px}header{padding:12px 16px}.card{width:150px;padding:12px;margin:8px}.card img{width:100px;height:120px}}
 /* большое модальное окно */
 .modal{width:min(1500px,97%);min-height:92vh;margin:2vh auto}
-.grayBack{min-height:92vh}.grayBack img{max-width:560px}
+.grayBack{min-height:92vh}
 .texts{padding:36px 44px;gap:20px;justify-content:center}
 .texts h1{font-size:42px}.despretion{font-size:19px;padding:20px 26px;gap:10px}.Cost{font-size:30px}
 .tag{font-size:18px;padding:12px}.Buy{height:64px;font-size:24px}
@@ -85,7 +94,7 @@ button,.btn,.Buy,.ibtn{touch-action:manipulation}
 
 /* планшеты */
 @media(max-width:1024px){
-  .grayBack img{max-width:420px}
+  .gallery{max-width:420px}
   .texts{padding:28px}.texts h1{font-size:32px}.despretion{font-size:17px}
 }
 /* телефоны */
@@ -96,7 +105,7 @@ button,.btn,.Buy,.ibtn{touch-action:manipulation}
   .modal{width:100%;margin:0;border-radius:0;min-height:100vh}
   @supports(height:100dvh){.modal{min-height:100dvh}}
   .grayBack{border-radius:0;padding:56px 8px 20px;min-height:0}
-  .grayBack img{max-width:260px}
+  .gallery{max-width:260px}
   .texts{padding:18px 16px 28px}.texts h1{padding-right:0;font-size:24px}
   .Buy{height:54px;font-size:19px}
   #productModal .close{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px}
@@ -112,7 +121,7 @@ button,.btn,.Buy,.ibtn{touch-action:manipulation}
 }
 @media(max-width:360px){.dropboxes{grid-template-columns:1fr}}
 /* телефон лёжа */
-@media(max-height:500px) and (orientation:landscape){.grayBack img{max-width:200px}.modal{margin:0 auto}}
+@media(max-height:500px) and (orientation:landscape){.gallery{max-width:200px}.modal{margin:0 auto}}
 /* админка */
 .wrap{width:min(1000px,96%)}
 @media(max-width:600px){.panel{padding:14px}.tw table{min-width:560px}.grid{grid-template-columns:1fr}.thumbs img{width:56px;height:70px}}

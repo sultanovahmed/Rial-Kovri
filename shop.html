@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e99673">
-<title>РИАЛ КОВРЫ</title><link rel="stylesheet" href="shop.css"></head>
+<title>РИАЛ КОВРЫ</title><link rel="stylesheet" href="shop.css?v=2"></head>
 <body>
 <div class="Header"><header>
   <div><a href="index.html" style="text-decoration:none;color:#fff;margin:0"><h1>РИАЛ КОВРЫ</h1></a><p>Магазин</p></div>
@@ -17,14 +17,19 @@
 <!-- Модальное окно товара -->
 <div id="productModal" class="overlay"><div class="modal">
   <button class="close" id="closeModal">X</button>
-  <div class="grayBack"><button class="lrBtn" id="prev">←</button><img id="gImg" alt=""><button class="lrBtn" id="next">→</button></div>
+  <div class="grayBack"><div class="gallery">
+    <img id="gImg" alt="">
+    <button class="lrBtn" id="prev" aria-label="Предыдущее фото">←</button>
+    <button class="lrBtn" id="next" aria-label="Следующее фото">→</button>
+    <p class="gallery-count" id="galleryCount" aria-live="polite"></p>
+  </div></div>
   <div class="texts"><h1 id="mTitle"></h1><div class="tag">Характеристики</div>
     <div class="despretion" id="mSpecs"></div><p class="Cost" id="mPrice"></p>
     <button class="Buy" id="mBuy">Добавить в корзину</button></div>
 </div></div>
 
 <!-- Корзина -->
-<aside class="drawer" id="drawer">
+<aside class="drawer" id="drawer" inert>
   <div style="display:flex;justify-content:space-between;align-items:center"><h2>Корзина</h2><button class="btn gray" id="closeCart">✕</button></div>
   <div class="list" id="cartList"></div>
   <p class="Cost" id="cartTotal"></p>
@@ -33,11 +38,15 @@
 </aside>
 
 <!-- Оформление заказа -->
-<div id="orderModal" class="overlay"><div class="box" style="width:min(440px,94%);margin:6vh auto">
-  <button class="close" style="width:34px;height:34px;font-size:16px" id="orderClose">X</button>
+<div id="orderModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="orderTitle"><div class="box" style="width:min(440px,94%);margin:6vh auto">
+  <button class="close" style="width:34px;height:34px;font-size:16px" id="orderClose" aria-label="Закрыть оформление">X</button>
   <div id="orderForm" style="display:flex;flex-direction:column;gap:10px">
-    <h2>Оформление заказа</h2>
-    <p id="orderSum" style="font-size:14px"></p>
+    <h2 id="orderTitle">Оформление заказа</h2>
+    <div class="order-summary">
+      <p id="orderItems"></p>
+      <p id="orderSum"></p>
+    </div>
+    <p class="order-note">Мы перезвоним по указанному номеру, чтобы подтвердить заказ и согласовать оплату.</p>
     <label class="dropbox-label">ФИО<input class="field" id="oName" autocomplete="name" style="width:100%;font-weight:400" placeholder="Иванов Иван Иванович"></label>
     <label class="dropbox-label">Номер телефона<input class="field" id="oPhone" type="tel" autocomplete="tel" style="width:100%;font-weight:400" placeholder="+7 900 000-00-00"></label>
     <label style="display:flex;gap:8px;align-items:center;font-size:15px"><input type="checkbox" id="oWa"> Есть WhatsApp на этом номере телефона</label>
@@ -45,7 +54,6 @@
     <input id="oTrap" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <p id="oErr" style="color:#c0392b;font-size:13px"></p>
     <button class="Buy" id="oSend" style="height:50px;font-size:20px">Отправить заказ</button>
-    <p style="font-size:12px">Оплата не на сайте: мы свяжемся с вами по указанному номеру и подтвердим заказ.</p>
   </div>
   <div id="orderDone" hidden style="text-align:center;display:none;flex-direction:column;gap:12px">
     <h2 id="doneTitle"></h2><p id="doneText"></p>
@@ -115,12 +123,20 @@ function openModal(id){
   $('mBuy').onclick=()=>addToCart(cur.id);productModal.classList.add('open');document.body.style.overflow='hidden';
 }
 function closeModal(){productModal.classList.remove('open');document.body.style.overflow=''}
-function showImg(){const a=imgs();$('gImg').src=a[idx];$('prev').style.visibility=$('next').style.visibility=a.length>1?'visible':'hidden'}
+function showImg(){
+  const photos=imgs(),multiple=photos.length>1;
+  $('gImg').src=photos[idx];$('gImg').alt=cur.title;
+  $('prev').hidden=$('next').hidden=!multiple;
+  $('galleryCount').textContent=`${idx+1} / ${photos.length}`;
+}
 $('next').onclick=()=>{idx=(idx+1)%imgs().length;showImg()};
 $('prev').onclick=()=>{idx=(idx-1+imgs().length)%imgs().length;showImg()};
 $('closeModal').onclick=closeModal;
 productModal.onclick=e=>{if(e.target===productModal)closeModal()};
-document.onkeydown=e=>{if(e.key==='Escape'){closeModal();drawer.classList.remove('open')}
+document.onkeydown=e=>{if(e.key==='Escape'){
+  if(orderModal.classList.contains('open'))return closeOrder();
+  closeModal();setCartOpen(false);
+}
   if(productModal.classList.contains('open')){if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()}};
 
 /* ---------- корзина ---------- */
@@ -137,8 +153,12 @@ function renderCart(){
 }
 $('cartList').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;
   const it=cart.find(x=>x.id===b.dataset.id);it.count+=+b.dataset.d;if(it.count<1)cart=cart.filter(x=>x!==it);saveCart()};
-$('cartBtn').onclick=()=>drawer.classList.add('open');
-$('closeCart').onclick=()=>drawer.classList.remove('open');
+function setCartOpen(open){
+  drawer.inert=!open;
+  drawer.classList.toggle('open',open);
+}
+$('cartBtn').onclick=()=>setCartOpen(true);
+$('closeCart').onclick=()=>setCartOpen(false);
 $('clearCart').onclick=()=>{cart=[];saveCart()};
 function toast(t){const a=$('alertBox');a.textContent=t;a.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>a.classList.add('hidden'),2500)}
 
@@ -146,13 +166,24 @@ function toast(t){const a=$('alertBox');a.textContent=t;a.classList.remove('hidd
 /* ---------- оформление заказа ---------- */
 function orderText(){let total=0;const lines=cart.map((x,i)=>{const p=products.find(p=>p.id===x.id);if(!p)return'';total+=p.price*x.count;
   return `${i+1}. ${p.title} (${sizeOf(p)}) — ${x.count} × ${fmt(p.price)} ₽ = ${fmt(p.price*x.count)} ₽`}).filter(Boolean);return{text:lines.join('\n'),total}}
-const showForm=f=>{$('orderForm').style.display=f?'flex':'none';$('orderDone').style.display=f?'none':'flex'};
+const showForm=f=>{
+  $('orderForm').style.display=f?'flex':'none';
+  $('orderDone').style.display=f?'none':'flex';
+  orderModal.setAttribute('aria-labelledby',f?'orderTitle':'doneTitle');
+};
 $('checkout').onclick=()=>{
   if(!cart.length)return toast('Корзина пуста');
-  const o=orderText();$('orderSum').textContent=`Товаров: ${cart.reduce((n,x)=>n+x.count,0)}, сумма: ${fmt(o.total)} ₽`;
+  const o=orderText();
+  $('orderItems').textContent=o.text;
+  $('orderSum').textContent=`Итого: ${fmt(o.total)} ₽`;
+  setCartOpen(false);
   $('oErr').textContent='';showForm(true);orderModal.classList.add('open');
+  $('orderClose').focus();
 };
-const closeOrder=()=>orderModal.classList.remove('open');
+const closeOrder=()=>{
+  orderModal.classList.remove('open');
+  $('cartBtn').focus();
+};
 $('orderClose').onclick=$('doneClose').onclick=closeOrder;
 $('oSend').onclick=async()=>{
   const name=$('oName').value.trim().replace(/\s+/g,' '),phone=$('oPhone').value.trim(),digits=phone.replace(/\D/g,'');
@@ -165,7 +196,7 @@ $('oSend').onclick=async()=>{
     if(!$('oTrap').value)await sendOrder(order);     // заполненная скрытая ловушка = бот, молча «успех»
     localStorage.setItem('lastOrder',Date.now());
     $('doneTitle').textContent='Заказ отправлен!';$('doneText').textContent='Мы свяжемся с вами по номеру '+phone+'.';['copyOrder','smsOrder','waOrder'].forEach(i=>$(i).hidden=true);
-    cart=[];saveCart();drawer.classList.remove('open');
+    cart=[];saveCart();
   }catch(e){
     const msg=`Заказ с сайта\n${name}, ${phone}\n${o.text}\nИтого: ${fmt(o.total)} ₽`,num=ORDER_CONFIG.smsPhone;
     $('doneTitle').textContent='Не удалось отправить автоматически';
@@ -175,7 +206,7 @@ $('oSend').onclick=async()=>{
     ['copyOrder','smsOrder','waOrder'].forEach(i=>$(i).hidden=false);
     $('copyOrder').onclick=()=>navigator.clipboard.writeText(msg).then(()=>toast('Скопировано'));
   }
-  showForm(false);$('oSend').disabled=false;$('oSend').textContent='Отправить заказ';
+  showForm(false);$('doneClose').focus();$('oSend').disabled=false;$('oSend').textContent='Отправить заказ';
 };
 async function load(){
   try{products=await (await fetch('data/products.json?t='+Date.now())).json();buildFilters();render();renderCart()}
