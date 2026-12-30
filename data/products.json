@@ -71,7 +71,8 @@
    "images/myabj2dvt8tx.jpg",
    "images/myabj43aed7j.jpg"
   ],
-  "sales": 0
+  "sales": 0,
+  "groupId": "group-a4a75d93-a8af-492f-a3c4-1cd35670ffed"
  },
  {
   "title": "Ковер дорожка 1 на 2 для дома и дачи",
@@ -146,5 +147,24 @@
    "images/myacus5hlftu.jpg"
   ],
   "sales": 0
+ },
+ {
+  "title": "Ковровые дорожки 0,6*2,0 для дома и дачи",
+  "width": "0.6",
+  "length": "2",
+  "made": "Турция",
+  "density": 0,
+  "color": "белый мрамор",
+  "pattern": true,
+  "materials": "полиэтилен",
+  "price": 4761,
+  "id": "pdf686156-9053-49fa-9d89-ca102b61e2d4",
+  "image": "images/myacwl8ko4ny.jpg",
+  "images": [
+   "images/myacwmtrn009.jpg",
+   "images/myacwpktuo80.jpg"
+  ],
+  "sales": 0,
+  "groupId": "group-a4a75d93-a8af-492f-a3c4-1cd35670ffed"
  }
 ]
