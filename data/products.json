@@ -110,5 +110,23 @@
   ],
   "sales": 0,
   "groupId": "group-a94ef9cd-3979-481b-9136-ed127372e868"
+ },
+ {
+  "title": "коврик 80 на 150 прикроватный комнатный для дома и дачи",
+  "width": "0.8",
+  "length": "1.5",
+  "made": "Турция",
+  "density": 0,
+  "color": "капучино",
+  "pattern": true,
+  "materials": "хлопок (основа)",
+  "price": 2156,
+  "id": "p4749f380-4409-4b7f-8525-78a16c067423",
+  "image": "images/myacs4pt9bw1.jpg",
+  "images": [
+   "images/myacs6spvl77.jpg",
+   "images/myacs8zy1ka8.jpg"
+  ],
+  "sales": 0
  }
 ]
