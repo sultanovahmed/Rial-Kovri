@@ -52,7 +52,8 @@
    "images/myabbjh5wvwt.jpg",
    "images/myabbl0x12z2.jpg"
   ],
-  "sales": 0
+  "sales": 0,
+  "groupId": "group-a94ef9cd-3979-481b-9136-ed127372e868"
  },
  {
   "title": "Ковер комнатный в гостиную в спальню и кухню 1,2*2.0",
@@ -90,5 +91,24 @@
   ],
   "sales": 0,
   "groupId": "group-df543acd-1011-44b8-a779-82f37a475e3f"
+ },
+ {
+  "title": "Ковровые дорожки 0,6*2,0 для дома и дачи",
+  "width": "0.6",
+  "length": "2",
+  "made": "Турция",
+  "density": 0,
+  "color": "белый мрамор",
+  "pattern": true,
+  "materials": "полиэтилен",
+  "price": 4761,
+  "id": "p79d3a891-8ad0-4873-b09c-a6731eeab5ed",
+  "image": "images/myac9aazgyig.jpg",
+  "images": [
+   "images/myac9bzbog5l.jpg",
+   "images/myac9drojo9x.jpg"
+  ],
+  "sales": 0,
+  "groupId": "group-a94ef9cd-3979-481b-9136-ed127372e868"
  }
 ]
