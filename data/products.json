@@ -16,5 +16,23 @@
    "images/mwnjbjcgpuri.jpg",
    "images/mwnjbmq9u5mb.jpg"
   ]
+ },
+ {
+  "title": "Ковер комнатный в гостиную в спальню и кухню 1,2*2.0",
+  "width": "1.2",
+  "length": "2",
+  "made": "Турция",
+  "density": 0,
+  "color": "серо-бежевый светлый",
+  "pattern": true,
+  "materials": "хлопок, полиэстер",
+  "price": 8735,
+  "id": "p47cb9671-968a-4a11-b867-b29e4dea18b0",
+  "image": "images/myab9sww5tr3.jpg",
+  "images": [
+   "images/myab9uv3z96m.jpg",
+   "images/myab9wrmfddi.jpg"
+  ],
+  "sales": 0
  }
 ]
