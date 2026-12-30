@@ -128,5 +128,23 @@
    "images/myacs8zy1ka8.jpg"
   ],
   "sales": 0
+ },
+ {
+  "title": "Ковер двусторонний 60*90 комнатный для дома и дачи",
+  "width": "0.6",
+  "length": "0.9",
+  "made": "Турция",
+  "density": 0,
+  "color": "белый",
+  "pattern": true,
+  "materials": "хлопок",
+  "price": 841,
+  "id": "pf0be543a-72fa-4152-a703-79a0c7f6541e",
+  "image": "images/myacuolsan4g.jpg",
+  "images": [
+   "images/myacuquiq56o.jpg",
+   "images/myacus5hlftu.jpg"
+  ],
+  "sales": 0
  }
 ]
